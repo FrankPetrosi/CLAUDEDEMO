@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Friendship CRM</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💙 Friendship CRM</h1>
+            <p>Stay connected with the people who matter</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search friends...">
+                </div>
+                <button class="btn btn-primary" id="addFriendBtn">+ Add Friend</button>
+                <div class="friends-list" id="friendsList">
+                    <!-- Friends will be populated here -->
+                </div>
+            </aside>
+
+            <!-- Main Detail View -->
+            <main class="detail-view" id="detailView">
+                <div class="empty-state">
+                    <h2>Select a friend to view details</h2>
+                    <p>or add a new friend to get started</p>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Add/Edit Friend Modal -->
+    <div class="modal" id="friendModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add Friend</h2>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <form id="friendForm">
+                <input type="hidden" id="friendId">
+                <div class="form-group">
+                    <label for="friendName">Name *</label>
+                    <input type="text" id="friendName" required>
+                </div>
+                <div class="form-group">
+                    <label for="friendEmail">Email</label>
+                    <input type="email" id="friendEmail">
+                </div>
+                <div class="form-group">
+                    <label for="friendPhone">Phone</label>
+                    <input type="tel" id="friendPhone">
+                </div>
+                <div class="form-group">
+                    <label for="friendBirthday">Birthday</label>
+                    <input type="date" id="friendBirthday">
+                </div>
+                <div class="form-group">
+                    <label for="friendTags">Tags (comma-separated)</label>
+                    <input type="text" id="friendTags" placeholder="college, work, family...">
+                </div>
+                <div class="form-group">
+                    <label for="friendNotes">Notes</label>
+                    <textarea id="friendNotes" rows="4"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Interaction Modal -->
+    <div class="modal" id="interactionModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Log Interaction</h2>
+                <button class="close-btn" id="closeInteractionModal">&times;</button>
+            </div>
+            <form id="interactionForm">
+                <input type="hidden" id="interactionFriendId">
+                <div class="form-group">
+                    <label for="interactionType">Type *</label>
+                    <select id="interactionType" required>
+                        <option value="call">Phone Call</option>
+                        <option value="text">Text Message</option>
+                        <option value="coffee">Coffee/Meal</option>
+                        <option value="hangout">Hangout</option>
+                        <option value="event">Event</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="interactionDate">Date</label>
+                    <input type="datetime-local" id="interactionDate">
+                </div>
+                <div class="form-group">
+                    <label for="interactionNotes">Notes</label>
+                    <textarea id="interactionNotes" rows="4"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelInteractionBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Log Interaction</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
